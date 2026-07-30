@@ -41,7 +41,7 @@ function AdminLayoutContent({
   const sidebarContent = (
     <>
       <div className="px-6 py-8 border-b border-border">
-        <p className="text-lg font-serif text-foreground">Maison Elite</p>
+        <p className="text-lg font-serif text-foreground">Abo Musa</p>
         <p className="text-[10px] tracking-widest uppercase text-muted-foreground mt-1">
           Admin Panel
         </p>
