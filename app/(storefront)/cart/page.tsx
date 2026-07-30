@@ -138,7 +138,7 @@ export default function CartPage() {
                   </div>
 
                   <p className="text-sm text-foreground whitespace-nowrap shrink-0 sm:pl-4">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    {(item.price * item.quantity).toFixed(2)} LE
                   </p>
                 </div>
               </div>
@@ -152,8 +152,8 @@ export default function CartPage() {
                 Luxury Gift Wrapping
               </p>
               <p className="text-xs text-muted-foreground">
-                Hand-calligraphed card and silk ribbon box (+$
-                {GIFT_WRAP_PRICE.toFixed(2)})
+                Hand-calligraphed card and silk ribbon box (+
+                {GIFT_WRAP_PRICE.toFixed(2)} LE)
               </p>
             </div>
             <button
@@ -180,7 +180,7 @@ export default function CartPage() {
 
           <div className="flex justify-between text-sm mb-3">
             <span className="text-muted-foreground">Subtotal</span>
-            <span className="text-foreground">${totalPrice.toFixed(2)}</span>
+            <span className="text-foreground">{totalPrice.toFixed(2)} LE</span>
           </div>
           <div className="flex justify-between text-sm mb-3">
             <span className="text-muted-foreground">Shipping</span>
@@ -190,19 +190,19 @@ export default function CartPage() {
             <div className="flex justify-between text-sm mb-3">
               <span className="text-muted-foreground">Gift Wrapping</span>
               <span className="text-foreground">
-                ${GIFT_WRAP_PRICE.toFixed(2)}
+                {GIFT_WRAP_PRICE.toFixed(2)} LE
               </span>
             </div>
           )}
           <div className="flex justify-between text-sm mb-5">
             <span className="text-muted-foreground">Tax</span>
-            <span className="text-foreground">${tax.toFixed(2)}</span>
+            <span className="text-foreground">{tax.toFixed(2)} LE</span>
           </div>
 
           <div className="flex justify-between items-baseline border-t border-border pt-4 mb-6">
             <span className="text-sm text-foreground">Total</span>
             <span className="text-xl sm:text-2xl font-serif text-foreground">
-              ${finalTotal.toFixed(2)}
+              {finalTotal.toFixed(2)} LE
             </span>
           </div>
           <Link
@@ -264,7 +264,7 @@ export default function CartPage() {
                     </h3>
                   </Link>
                   <p className="text-xs text-muted-foreground mb-3">
-                    ${item.price.toFixed(2)}
+                    {item.price.toFixed(2)} LE
                   </p>
                   {itemHasSizes ? (
                     <Link

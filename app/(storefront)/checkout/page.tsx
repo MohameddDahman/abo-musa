@@ -510,7 +510,7 @@ export default function CheckoutPage() {
                         Qty: {item.quantity}
                       </span>
                       <span className="text-sm text-foreground whitespace-nowrap">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        {(item.price * item.quantity).toFixed(2)} LE
                       </span>
                     </div>
                   </div>
@@ -522,7 +522,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
                 <span className="text-foreground">
-                  ${totalPrice.toFixed(2)}
+                  {totalPrice.toFixed(2)} LE
                 </span>
               </div>
               <div className="flex justify-between text-sm">
@@ -532,14 +532,14 @@ export default function CheckoutPage() {
                     ? "Select governorate"
                     : SHIPPING_FEE === 0
                       ? "Complimentary"
-                      : `$${SHIPPING_FEE.toFixed(2)}`}
+                      : `${SHIPPING_FEE.toFixed(2)} LE`}
                 </span>
               </div>
               {giftWrap && (
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Gift Wrapping</span>
                   <span className="text-foreground">
-                    ${GIFT_WRAP_PRICE.toFixed(2)}
+                    {GIFT_WRAP_PRICE.toFixed(2)} LE
                   </span>
                 </div>
               )}
@@ -548,7 +548,7 @@ export default function CheckoutPage() {
                   Total Amount
                 </span>
                 <span className="text-lg sm:text-xl font-serif text-foreground">
-                  ${total.toFixed(2)}
+                  {total.toFixed(2)} LE
                 </span>
               </div>
             </div>

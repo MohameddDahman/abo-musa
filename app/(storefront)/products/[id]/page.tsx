@@ -105,7 +105,7 @@ export default function ProductDetailPage() {
             {product.name}
           </h1>
           <p className="text-base sm:text-lg text-foreground mb-5 sm:mb-7">
-            ${product.price.toFixed(2)}
+            {product.price.toFixed(2)} LE
           </p>
 
           {hasSizes && (
@@ -157,9 +157,6 @@ export default function ProductDetailPage() {
                 ? "Add to Cart"
                 : "Out of Stock"}
             </button>
-            <button className="w-full py-3 border border-border text-foreground text-xs tracking-widest uppercase hover:border-foreground transition-colors">
-              Enquire Bespoke Tailoring
-            </button>
           </div>
 
           <div>
@@ -207,7 +204,7 @@ export default function ProductDetailPage() {
                 <h3 className="font-serif text-xs text-foreground mb-1 leading-snug">
                   {item.name}
                 </h3>
-                <p className="text-[11px] text-muted-foreground">${item.price.toFixed(2)}</p>
+                <p className="text-[11px] text-muted-foreground">{item.price.toFixed(2)} LE</p>
               </Link>
             ))}
           </div>

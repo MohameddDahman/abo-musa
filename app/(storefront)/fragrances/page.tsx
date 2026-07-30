@@ -163,7 +163,7 @@ export default function FragrancesPage() {
                   {product.category}
                 </p>
                 <h3 className="font-serif text-base sm:text-lg text-foreground mb-1">{product.name}</h3>
-                <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
+                <p className="text-sm text-muted-foreground">{product.price.toFixed(2)} LE</p>
               </Link>
             </motion.div>
           ))}

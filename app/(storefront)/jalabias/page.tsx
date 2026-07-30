@@ -148,7 +148,7 @@ export default function JalabiasPage() {
                   {product.category} / {product.gender}
                 </p>
                 <p className="mt-4 text-sm text-accent">
-                  ${product.price.toFixed(2)}
+                  {product.price.toFixed(2)} LE
                 </p>
               </div>
             </motion.div>
@@ -246,7 +246,7 @@ export default function JalabiasPage() {
                     {product.category} / {product.gender}
                   </p>
                   <p className="mt-4 text-sm text-accent">
-                    ${product.price.toFixed(2)}
+                    {product.price.toFixed(2)} LE
                   </p>
                 </div>
               </motion.div>

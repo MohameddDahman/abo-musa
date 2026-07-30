@@ -309,7 +309,7 @@ export default function AllCollectionsPage() {
                     <p className="text-[10px] text-accent uppercase tracking-widest mb-1.5">
                       {product.category}
                     </p>
-                    <p className="text-xs text-foreground">${product.price.toFixed(2)}</p>
+                    <p className="text-xs text-foreground">{product.price.toFixed(2)} LE</p>
                   </div>
                 </Link>
               </motion.div>
