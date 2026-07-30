@@ -1,6 +1,7 @@
-// app/search/page.tsx
+// app/(storefront)/search/page.tsx
 "use client";
 
+import { Suspense } from "react";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { useSearchParams } from "next/navigation";
@@ -8,7 +9,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-export default function SearchPage() {
+// Disable static prerendering for this route during build time
+export const dynamic = "force-dynamic";
+
+function SearchContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get("q")?.trim() ?? "";
 
@@ -85,12 +89,28 @@ export default function SearchPage() {
                 <p className="text-[10px] text-accent uppercase tracking-widest mb-1.5">
                   {product.category}
                 </p>
-                <p className="text-xs text-foreground">${product.price.toFixed(2)}</p>
+                <p className="text-xs text-foreground">
+                  ${product.price.toFixed(2)}
+                </p>
               </div>
             </Link>
           </motion.div>
         ))}
       </div>
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="px-8 py-16">
+          <p className="text-sm text-muted-foreground">Loading search...</p>
+        </div>
+      }
+    >
+      <SearchContent />
+    </Suspense>
   );
 }
