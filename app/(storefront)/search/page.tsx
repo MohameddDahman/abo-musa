@@ -9,7 +9,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-// Disable static prerendering for this route during build time
 export const dynamic = "force-dynamic";
 
 function SearchContent() {
