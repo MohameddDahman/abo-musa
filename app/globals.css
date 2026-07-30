@@ -2,21 +2,22 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #FFFFFF;
+  --foreground: #1A1A1A;
+  --muted-foreground: #6B6B6B;
+  --accent: #9C8B4E;
+  --border: #E5E2DA;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
