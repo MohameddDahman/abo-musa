@@ -65,7 +65,7 @@ export default function AdminGuard({ children }: { children: ReactNode }) {
       <div className="min-h-screen bg-background flex flex-col items-center justify-center px-6">
         <div className="w-full max-w-sm border border-border p-8 bg-surface shadow-sm">
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-serif text-foreground mb-2">Maison Admin</h1>
+            <h1 className="text-2xl font-serif text-foreground mb-2">Abomusa Admin</h1>
             <p className="text-xs tracking-widest text-accent uppercase">Protected Access</p>
           </div>
 

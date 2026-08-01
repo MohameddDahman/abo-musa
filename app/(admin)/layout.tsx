@@ -88,7 +88,7 @@ function AdminLayoutContent({
     <div className="flex min-h-screen bg-background">
       {/* Mobile top bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-3 bg-surface border-b border-border">
-        <p className="text-base font-serif text-foreground">Maison Elite Admin</p>
+        <p className="text-base font-serif text-foreground">Abomusa Admin</p>
         <button
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
