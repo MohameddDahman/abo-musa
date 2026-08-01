@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, Package, ShoppingBag, Truck, ArrowLeft, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
+import AdminGuard from "@/components/AdminGuard";
 
 const ADMIN_LINKS = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
@@ -114,7 +115,7 @@ function AdminLayoutContent({
 
       {/* Content */}
       <main className="flex-1 px-4 sm:px-6 lg:px-10 py-6 lg:py-10 pt-20 lg:pt-10 min-w-0">
-        {children}
+        <AdminGuard>{children}</AdminGuard>
       </main>
     </div>
   );
