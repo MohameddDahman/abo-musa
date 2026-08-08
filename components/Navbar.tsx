@@ -6,16 +6,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { ShoppingBag, Search, X, Menu } from "lucide-react";
 import { useContext, useEffect, useRef, useState } from "react";
 import { CartContext } from "@/context/CartContext";
+import { LanguageContext } from "@/context/LanguageContext";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import Image from "next/image";
-
-const NAV_LINKS = [
-  { label: "FRAGRANCES", href: "/fragrances" },
-  { label: "JALABIAS", href: "/jalabias" },
-  { label: "ACCESSORIES", href: "/accessories" },
-  { label: "HERITAGE", href: "/heritage" },
-];
 
 const MAX_SUGGESTIONS = 5;
 
@@ -32,6 +26,19 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [prevPathname, setPrevPathname] = useState(pathname);
+
+  const languageContext = useContext(LanguageContext);
+  if (!languageContext) {
+    throw new Error("Navbar must be used within a LanguageProvider");
+  }
+  const { language, setLanguage, t } = languageContext;
+
+  const NAV_LINKS = [
+    { key: "nav_fragrances" as const, href: "/fragrances" },
+    { key: "nav_jalabias" as const, href: "/jalabias" },
+    { key: "nav_accessories" as const, href: "/accessories" },
+    { key: "nav_heritage" as const, href: "/heritage" },
+  ];
 
   const allProducts = useQuery(api.products.getProducts);
 
@@ -214,7 +221,7 @@ export default function Navbar() {
                         : "text-muted-foreground border-transparent hover:text-foreground"
                     }`}
                   >
-                    {link.label}
+                    {t(link.key)}
                   </Link>
                 </li>
               );
@@ -234,7 +241,7 @@ export default function Navbar() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search products..."
+                placeholder={t("nav_search_placeholder")}
                 autoComplete="off"
                 className={`w-full bg-transparent border-b py-1 text-sm focus:outline-none transition-colors ${
                   lightText
@@ -260,13 +267,13 @@ export default function Navbar() {
               <div className="absolute top-full left-0 right-0 mt-0 sm:mt-2 bg-surface border border-border shadow-sm z-50 max-h-[60vh] sm:max-h-80 overflow-y-auto">
                 {suggestions === undefined && (
                   <p className="px-4 py-3 text-xs text-muted-foreground">
-                    Searching...
+                    {t("loading")}
                   </p>
                 )}
 
                 {suggestions && suggestions.length === 0 && (
                   <p className="px-4 py-3 text-xs text-muted-foreground">
-                    No products found.
+                    {t("no_products_found")}
                   </p>
                 )}
 
@@ -307,7 +314,7 @@ export default function Navbar() {
                     onClick={() => goToSearchPage(query)}
                     className="w-full px-4 py-3 text-left text-xs tracking-widest uppercase text-accent border-t border-border hover:bg-background transition-colors"
                   >
-                    See all results for &ldquo;{query}&rdquo;
+                    {t("see_all_results")} &ldquo;{query}&rdquo;
                   </button>
                 )}
               </div>
@@ -315,8 +322,18 @@ export default function Navbar() {
           </div>
         )}
 
-        {/* Right: Search + Cart + Mobile menu toggle */}
+        {/* Right: Language + Search + Cart + Mobile menu toggle */}
         <div className="flex-1 flex justify-end items-center gap-4 sm:gap-5">
+          <button
+            onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+            className={`text-xs font-medium transition-colors ${
+              lightText ? "text-white" : "text-foreground"
+            }`}
+            aria-label="Toggle language"
+          >
+            {language === "en" ? "AR" : "EN"}
+          </button>
+
           <button
             onClick={() => setSearchOpen((prev) => !prev)}
             aria-label={searchOpen ? "Close search" : "Open search"}
@@ -352,15 +369,9 @@ export default function Navbar() {
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? (
-              <X
-                className={`w-5 h-5 ${lightText ? "text-white" : "text-foreground"}`}
-                strokeWidth={1.5}
-              />
+              <X className={`w-5 h-5 ${lightText ? "text-white" : "text-foreground"}`} strokeWidth={1.5} />
             ) : (
-              <Menu
-                className={`w-5 h-5 ${lightText ? "text-white" : "text-foreground"}`}
-                strokeWidth={1.5}
-              />
+              <Menu className={`w-5 h-5 ${lightText ? "text-white" : "text-foreground"}`} strokeWidth={1.5} />
             )}
           </button>
         </div>
@@ -381,12 +392,20 @@ export default function Navbar() {
                       isActive ? "text-foreground" : "text-muted-foreground"
                     }`}
                   >
-                    {link.label}
+                    {t(link.key)}
                   </Link>
                 </li>
               );
             })}
           </ul>
+
+          {/* Language toggle inside mobile menu too */}
+          <button
+            onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+            className="mt-10 w-fit text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {language === "en" ? "العربية" : "English"}
+          </button>
         </div>
       )}
     </>
