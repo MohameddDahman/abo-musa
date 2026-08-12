@@ -1,3 +1,4 @@
+// app/cart/page.tsx
 "use client";
 
 import { useContext } from "react";
@@ -19,8 +20,7 @@ export default function CartPage() {
 
   const allProducts = useQuery(api.products.getProducts);
 
-  const tax = 0;
-  const finalTotal = totalPrice + (giftWrap ? GIFT_WRAP_PRICE : 0) + tax;
+  const finalTotal = totalPrice + (giftWrap ? GIFT_WRAP_PRICE : 0);
 
   const cartProductIds = new Set(cart.map((i) => i.productId));
   const pairings = allProducts?.filter((p) => !cartProductIds.has(p._id)).slice(0, 3);
@@ -103,20 +103,12 @@ export default function CartPage() {
             <span className="text-muted-foreground">{t("subtotal")}</span>
             <span className="text-foreground">{totalPrice.toFixed(2)} L.E</span>
           </div>
-          <div className="flex justify-between text-sm mb-3">
-            <span className="text-muted-foreground">{t("shipping")}</span>
-            <span className="text-accent">{t("complimentary")}</span>
-          </div>
           {giftWrap && (
-            <div className="flex justify-between text-sm mb-3">
+            <div className="flex justify-between text-sm mb-5">
               <span className="text-muted-foreground">{t("gift_wrapping")}</span>
               <span className="text-foreground">{GIFT_WRAP_PRICE.toFixed(2)} L.E</span>
             </div>
           )}
-          <div className="flex justify-between text-sm mb-5">
-            <span className="text-muted-foreground">{t("tax")}</span>
-            <span className="text-foreground">{tax.toFixed(2)} L.E</span>
-          </div>
 
           <div className="flex justify-between items-baseline border-t border-border pt-4 mb-6">
             <span className="text-sm text-foreground">{t("total")}</span>
@@ -152,7 +144,7 @@ export default function CartPage() {
                     </div>
                     <p className="text-[10px] tracking-widest text-accent uppercase mb-1">{item.category}</p>
                     <h3 className="font-serif text-sm text-foreground mb-1 truncate">{item.name}</h3>
-                  </Link> 
+                  </Link>
                   <p className="text-xs text-muted-foreground mb-3">{item.price.toFixed(2)} L.E</p>
                   {itemHasSizes ? (
                     <Link href={`/products/${item._id}`} className="text-[11px] tracking-widest uppercase text-foreground border-b border-foreground pb-0.5 hover:text-accent hover:border-accent transition-colors self-start mt-auto">

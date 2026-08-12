@@ -10,7 +10,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { LanguageContext } from "@/context/LanguageContext";
 
 const CATEGORIES = ["perfume", "jalabia", "oud", "sibha", "underwear", "accessories", "footwear"] as const;
-const PRODUCTS_PER_PAGE = 6;
 
 const SORT_OPTIONS = [
   { value: "newest", key: "sort_newest" as const },
@@ -28,7 +27,6 @@ export default function AllCollectionsPage() {
 
   const products = useQuery(api.products.getProducts);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
   const [slideIndex, setSlideIndex] = useState(0);
   const [sortBy, setSortBy] = useState<SortValue>("newest");
   const [sortOpen, setSortOpen] = useState(false);
@@ -47,17 +45,14 @@ export default function AllCollectionsPage() {
     setSelectedCategories((prev) =>
       prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category]
     );
-    setCurrentPage(1);
   }
 
   function clearCategories() {
     setSelectedCategories([]);
-    setCurrentPage(1);
   }
 
   function selectSort(value: SortValue) {
     setSortBy(value);
-    setCurrentPage(1);
     setSortOpen(false);
   }
 
@@ -73,11 +68,6 @@ export default function AllCollectionsPage() {
       }
     });
 
-  const totalPages = filteredProducts ? Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE) : 0;
-  const paginatedProducts = filteredProducts?.slice(
-    (currentPage - 1) * PRODUCTS_PER_PAGE,
-    currentPage * PRODUCTS_PER_PAGE
-  );
   const spotlightProduct = products?.[2] ?? products?.[0];
   const currentSortLabel = SORT_OPTIONS.find((o) => o.value === sortBy)?.key;
 
@@ -195,7 +185,7 @@ export default function AllCollectionsPage() {
               <p className="text-muted-foreground col-span-full">{t("no_products_found")}</p>
             )}
 
-            {paginatedProducts?.map((product, i) => (
+            {filteredProducts?.map((product, i) => (
               <motion.div key={product._id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, delay: (i % 3) * 0.1 }} className="group">
                 <Link href={`/products/${product._id}`}>
                   <div className="relative w-full aspect-[3/4] overflow-hidden mb-3 bg-surface">
@@ -233,18 +223,6 @@ export default function AllCollectionsPage() {
                 )}
               </div>
             </motion.section>
-          )}
-
-          {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 border-t border-border pt-10">
-              <button onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="w-8 h-8 flex items-center justify-center text-foreground disabled:opacity-30 disabled:cursor-not-allowed hover:text-accent transition-colors">‹</button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                <button key={page} onClick={() => setCurrentPage(page)} className={`w-8 h-8 flex items-center justify-center text-xs tracking-wide transition-colors ${currentPage === page ? "text-accent font-medium" : "text-muted-foreground hover:text-foreground"}`}>
-                  {String(page).padStart(2, "0")}
-                </button>
-              ))}
-              <button onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="w-8 h-8 flex items-center justify-center text-foreground disabled:opacity-30 disabled:cursor-not-allowed hover:text-accent transition-colors">›</button>
-            </div>
           )}
         </div>
       </main>
