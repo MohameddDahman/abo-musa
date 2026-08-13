@@ -25,6 +25,16 @@ export default function CartPage() {
   const cartProductIds = new Set(cart.map((i) => i.productId));
   const pairings = allProducts?.filter((p) => !cartProductIds.has(p._id)).slice(0, 3);
 
+  // Look up the live available stock for a given cart line (respecting size, if any)
+  function getAvailableStock(productId: string, size?: string): number | undefined {
+    const product = allProducts?.find((p) => p._id === productId);
+    if (!product) return undefined;
+    if (size && product.sizes) {
+      return product.sizes.find((s) => s.size === size)?.stock ?? 0;
+    }
+    return product.stock;
+  }
+
   if (cart.length === 0) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 sm:px-8">
@@ -47,40 +57,68 @@ export default function CartPage() {
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 lg:gap-16 items-start">
         <div className="min-w-0">
           <div className="border-t border-border">
-            {cart.map((item) => (
-              <div key={`${item.productId}-${item.size ?? "default"}`} className="flex gap-4 sm:gap-6 py-5 sm:py-6 border-b border-border">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-surface overflow-hidden shrink-0 relative">
-                  {item.image ? (
-                    <Image src={item.image} alt={item.name} fill className="object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[10px] text-muted-foreground">No image</div>
-                  )}
-                </div>
+            {cart.map((item) => {
+              const availableStock = getAvailableStock(item.productId, item.size);
+              const atMax = availableStock !== undefined && item.quantity >= availableStock;
 
-                <div className="flex-1 flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-0 min-w-0">
-                  <div className="min-w-0">
-                    <h3 className="font-serif text-sm sm:text-base text-foreground mb-1 truncate">{item.name}</h3>
-                    <p className="text-xs text-muted-foreground mb-3">
-                      {item.size ? `${t("size_label")} ${item.size}` : t("one_size")}
-                    </p>
-                    <div className="flex items-center gap-3 sm:gap-4 text-xs text-muted-foreground">
-                      <div className="flex items-center gap-2">
-                        <button onClick={() => updateQuantity(item.productId, item.size, item.quantity - 1)} className="w-6 h-6 flex items-center justify-center border border-border text-foreground hover:border-foreground transition-colors" aria-label="Decrease quantity">−</button>
-                        <span className="w-5 text-center text-foreground">{item.quantity}</span>
-                        <button onClick={() => updateQuantity(item.productId, item.size, item.quantity + 1)} className="w-6 h-6 flex items-center justify-center border border-border text-foreground hover:border-foreground transition-colors" aria-label="Increase quantity">+</button>
-                      </div>
-                      <button onClick={() => removeItem(item.productId, item.size)} className="uppercase tracking-wide hover:text-foreground shrink-0">
-                        × {t("remove")}
-                      </button>
-                    </div>
+              return (
+                <div key={`${item.productId}-${item.size ?? "default"}`} className="flex gap-4 sm:gap-6 py-5 sm:py-6 border-b border-border">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 bg-surface overflow-hidden shrink-0 relative">
+                    {item.image ? (
+                      <Image src={item.image} alt={item.name} fill className="object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-[10px] text-muted-foreground">No image</div>
+                    )}
                   </div>
 
-                  <p className="text-sm text-foreground whitespace-nowrap shrink-0 sm:pl-4">
-                    {(item.price * item.quantity).toFixed(2)} L.E
-                  </p>
+                  <div className="flex-1 flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-0 min-w-0">
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-sm sm:text-base text-foreground mb-1 truncate">{item.name}</h3>
+                      <p className="text-xs text-muted-foreground mb-3">
+                        {item.size ? `${t("size_label")} ${item.size}` : t("one_size")}
+                      </p>
+                      <div className="flex items-center gap-3 sm:gap-4 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => updateQuantity(item.productId, item.size, item.quantity - 1)}
+                            className="w-6 h-6 flex items-center justify-center border border-border text-foreground hover:border-foreground transition-colors"
+                            aria-label="Decrease quantity"
+                          >
+                            −
+                          </button>
+                          <span className="w-5 text-center text-foreground">{item.quantity}</span>
+                          <button
+                            onClick={() => {
+                              if (atMax) return;
+                              updateQuantity(item.productId, item.size, item.quantity + 1);
+                            }}
+                            disabled={atMax}
+                            className="w-6 h-6 flex items-center justify-center border border-border text-foreground hover:border-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-border"
+                            aria-label="Increase quantity"
+                          >
+                            +
+                          </button>
+                        </div>
+                        <button onClick={() => removeItem(item.productId, item.size)} className="uppercase tracking-wide hover:text-foreground shrink-0">
+                          × {t("remove")}
+                        </button>
+                      </div>
+                      {atMax && (
+                        <p className="text-[11px] text-red-500 mt-2">
+                          {availableStock === 0
+                            ? t("out_of_stock")
+                            : `${availableStock} ${t("in_stock").toLowerCase()}`}
+                        </p>
+                      )}
+                    </div>
+
+                    <p className="text-sm text-foreground whitespace-nowrap shrink-0 sm:pl-4">
+                      {(item.price * item.quantity).toFixed(2)} L.E
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex items-center justify-between gap-4 border border-border px-4 sm:px-6 py-4 mt-6 sm:mt-8">
