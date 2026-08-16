@@ -79,7 +79,7 @@ export default function AdminDashboardPage() {
             <DollarSign className="w-4 h-4 text-accent" strokeWidth={1.5} />
           </div>
           <p className="text-2xl sm:text-3xl font-serif text-foreground">
-            {orders === undefined ? "—" : `$${totalRevenue.toFixed(2)}`}
+            {orders === undefined ? "—" : `${totalRevenue.toFixed(2)}L.E`}
           </p>
         </div>
       </div>

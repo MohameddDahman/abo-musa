@@ -134,9 +134,7 @@ export default function ProductDetailPage() {
                 ? t("add_to_cart")
                 : t("out_of_stock")}
             </button>
-            <button className="w-full py-3 border border-border text-foreground text-xs tracking-widest uppercase hover:border-foreground transition-colors">
-              {t("enquire_bespoke")}
-            </button>
+           
           </div>
 
           <div>
